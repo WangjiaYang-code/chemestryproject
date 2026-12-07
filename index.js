@@ -55,11 +55,9 @@ const memories = [
   "Captured with love.", "Great memories!", "Simply unforgettable."
 ];
 
-// 存储所有生成的照片数据，用于灯箱切换
 let allPhotosData = [];
 let globalPhotoIndex = 0;
 
-// 渲染照片网格
 function renderGallery(category, containerId) {
   const grid = document.getElementById(containerId);
   if (!grid) return;
@@ -70,14 +68,25 @@ function renderGallery(category, containerId) {
   paths.forEach((src) => {
     const captionText = memories[Math.floor(Math.random() * memories.length)];
     
-    // 将数据存入全局数组，供灯箱使用
     const currentIndex = allPhotosData.length;
     allPhotosData.push({ src: src, caption: captionText });
 
     const card = document.createElement('div');
     card.className = 'photo-card';
-    card.style.animationDelay = `${globalPhotoIndex * 0.05}s`;
+    card.style.animationDelay = `${globalPhotoIndex * 0.04}s`;
     globalPhotoIndex++;
+
+    // ==========================================
+    // 生成东倒西歪的随机数值
+    // ==========================================
+    // 随机倾斜角度：-4度 到 4度
+    const randomRot = (Math.random() * 8 - 4).toFixed(2); 
+    // 随机上下错位：-15px 到 15px
+    const randomY = (Math.random() * 30 - 15).toFixed(2); 
+
+    // 将随机值注入到 CSS 变量中
+    card.style.setProperty('--random-rot', `${randomRot}deg`);
+    card.style.setProperty('--float-y', `${randomY}px`);
 
     const img = document.createElement('img');
     img.src = src;
@@ -97,8 +106,34 @@ function renderGallery(category, containerId) {
       card.textContent = '📷 Photo missing';
     };
 
-    // 绑定点击事件，打开灯箱
     card.addEventListener('click', () => openLightbox(currentIndex));
+
+    // ====== 鼠标跟随 3D 效果 ======
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      
+      // 计算旋转
+      const rotateX = ((y - centerY) / centerY) * -15; 
+      const rotateY = ((x - centerX) / centerX) * 15;  
+
+      // 鼠标悬浮时，忽略之前注入的随机角度，直接立正并跟随鼠标
+      card.style.transform = `translateY(-15px) scale(1.08) rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotateZ(0deg)`;
+      
+      // 光影跟随
+      card.style.setProperty('--light-x', `${(x / rect.width) * 100}%`);
+      card.style.setProperty('--light-y', `${(y / rect.height) * 100}%`);
+    });
+
+    // 鼠标离开时，恢复原来的东倒西歪状态
+    card.addEventListener('mouseleave', () => {
+      // 清空 inline style 的 transform，让它重新使用 CSS 变量控制
+      card.style.transform = ''; 
+    });
 
     card.appendChild(img);
     card.appendChild(caption);
@@ -106,7 +141,7 @@ function renderGallery(category, containerId) {
   });
 }
 
-// ======= 背景照片轮播 =======
+// 背景照片轮播
 function setupBackgroundSlideshow() {
   const bgContainer = document.getElementById('bg-slideshow');
   if (!bgContainer) return;
@@ -131,19 +166,16 @@ function setupBackgroundSlideshow() {
     images[currentIndex].classList.remove('active');
     currentIndex = (currentIndex + 1) % images.length;
     images[currentIndex].classList.add('active');
-  }, 4000);
+  }, 5000);
 }
 
-// =========================================
-// 灯箱功能逻辑
-// =========================================
+// 灯箱功能
 let currentLightboxIndex = 0;
 let lightboxElement = null;
 let lightboxImgElement = null;
 let lightboxCaptionElement = null;
 
 function createLightboxDOM() {
-  // 动态创建灯箱HTML并插入body
   const lb = document.createElement('div');
   lb.className = 'lightbox';
   lb.id = 'lightbox';
@@ -162,17 +194,14 @@ function createLightboxDOM() {
   lightboxImgElement = document.getElementById('lb-image');
   lightboxCaptionElement = document.getElementById('lb-caption');
 
-  // 绑定事件
   document.getElementById('lb-close').addEventListener('click', closeLightbox);
   document.getElementById('lb-prev').addEventListener('click', (e) => { e.stopPropagation(); navigateLightbox(-1); });
   document.getElementById('lb-next').addEventListener('click', (e) => { e.stopPropagation(); navigateLightbox(1); });
 
-  // 点击背景关闭
   lightboxElement.addEventListener('click', (e) => {
     if (e.target === lightboxElement) closeLightbox();
   });
 
-  // 键盘事件
   document.addEventListener('keydown', (e) => {
     if (!lightboxElement.classList.contains('active')) return;
     if (e.key === 'Escape') closeLightbox();
@@ -185,17 +214,16 @@ function openLightbox(index) {
   currentLightboxIndex = index;
   updateLightboxContent();
   lightboxElement.classList.add('active');
-  document.body.style.overflow = 'hidden'; // 防止背景滚动
+  document.body.style.overflow = 'hidden';
 }
 
 function closeLightbox() {
   lightboxElement.classList.remove('active');
-  document.body.style.overflow = ''; // 恢复滚动
+  document.body.style.overflow = '';
 }
 
 function navigateLightbox(direction) {
   currentLightboxIndex += direction;
-  // 循环播放
   if (currentLightboxIndex < 0) {
     currentLightboxIndex = allPhotosData.length - 1;
   } else if (currentLightboxIndex >= allPhotosData.length) {
@@ -212,15 +240,10 @@ function updateLightboxContent() {
   }
 }
 
-// 初始化
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. 创建灯箱 DOM
   createLightboxDOM();
-
-  // 2. 启动背景轮播
   setupBackgroundSlideshow();
 
-  // 3. 渲染所有卡片
   renderGallery('discuss', 'discuss-grid');
   renderGallery('find', 'find-grid');
   renderGallery('food', 'food-grid');
@@ -229,7 +252,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderGallery('result', 'result-grid');
   renderGallery('want', 'want-grid');
 
-  // 4. 音乐播放逻辑
   const musicBtn = document.getElementById('music-btn');
   const musicIcon = document.getElementById('music-icon');
   const bgMusic = document.getElementById('bg-music');
