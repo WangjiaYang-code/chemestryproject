@@ -7,6 +7,9 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- 背景轮播容器，由JS动态插入图片 -->
+  <div class="bg-slideshow" id="bg-slideshow"></div>
+
   <header>
     <h1>🌊 Purifying Wastewater · Memory Lane</h1>
     <p class="subhead">Every moment we shared — from muddy water to clear hope</p>
@@ -66,7 +69,7 @@
   <!-- 音乐播放按钮与音频 -->
   <div class="music-player">
     <audio id="bg-music" loop>
-      <!-- 这里替换成你自己的音乐链接或本地音乐，例如 'music.mp3' -->
+      <!-- 这里可以替换你自己的音乐 -->
       <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
     </audio>
     <button id="music-btn" class="music-btn" title="Play/Pause Music">

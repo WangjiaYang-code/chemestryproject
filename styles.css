@@ -1,4 +1,4 @@
-/* ---------- 回忆感暖色调 · 无绿色 ---------- */
+/* ---------- 回忆感暖色调 · 极致清晰版 ---------- */
 * {
   margin: 0;
   padding: 0;
@@ -6,107 +6,154 @@
 }
 
 body {
-  background: #f7efe5;
+  background: #f2ebe1;
   font-family: 'Segoe UI', 'Helvetica Neue', system-ui, sans-serif;
-  color: #3f2e1e;
-  line-height: 1.5;
+  color: #2c1e14; 
+  line-height: 1.6;
   padding: 2rem 1rem;
+  position: relative;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ======= 动态背景轮播 ======= */
+.bg-slideshow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -2;
+  background-color: #2a221b; 
+}
+
+.bg-slideshow img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 2.5s ease-in-out;
+  filter: blur(12px) brightness(0.4) sepia(0.3);
+  transform: scale(1.1);
+}
+
+.bg-slideshow img.active {
+  opacity: 1;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
 }
 
 header {
   text-align: center;
-  margin-bottom: 3.5rem;
+  margin-bottom: 3rem;
   padding-bottom: 1.5rem;
-  border-bottom: 2px dashed #c8aa8b;
+  position: relative;
 }
 
 h1 {
-  font-size: 2.6rem;
-  font-weight: 500;
-  letter-spacing: 2px;
-  color: #7a5a3a;
-  text-shadow: 2px 2px 0 rgba(200, 170, 139, 0.2);
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #ffffff; 
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
   margin-bottom: 0.5rem;
 }
 
 .subhead {
-  font-size: 1.15rem;
-  color: #a4835e;
+  font-size: 1.2rem;
+  color: #f0e6da;
   font-style: italic;
   letter-spacing: 0.5px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
 }
 
 .memory-section {
-  margin-bottom: 3.5rem;
-  background: rgba(255, 245, 235, 0.6);
-  padding: 1.5rem 1.5rem 2rem;
-  border-radius: 32px;
-  box-shadow: 0 10px 25px rgba(120, 80, 50, 0.08);
-  backdrop-filter: blur(2px);
-  border: 1px solid #eeddcc;
+  margin-bottom: 3rem;
+  background: #ffffff; 
+  padding: 1.8rem 1.8rem 2rem;
+  border-radius: 24px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  border: none;
+  position: relative;
+  z-index: 1;
 }
 
 h2 {
-  font-size: 1.9rem;
-  font-weight: 400;
-  color: #8b6b4b;
-  margin-bottom: 1.2rem;
-  border-left: 6px solid #c8aa8b;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #4a3424;
+  margin-bottom: 1.5rem;
+  border-left: 6px solid #b08a6b;
   padding-left: 1rem;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
 }
 
-/* ======= 照片网格与尺寸 ======= */
+/* ======= 照片网格 ======= */
 .photo-grid {
   display: grid;
-  /* 自动适应，最小160px，保证文字不会太挤 */
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  gap: 1.2rem;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.5rem;
 }
 
+/* ======= 卡片与动效 ======= */
 .photo-card {
-  background: #fffaf5;
+  background: #ffffff;
   border-radius: 16px;
-  /* 去掉了 padding，让图片和文字贴边 */
-  box-shadow: 0 6px 14px rgba(150, 110, 80, 0.15);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  border: 1px solid #f0dfd0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  border: 2px solid #f4f0eb;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  position: relative;
+  cursor: pointer; /* 增加鼠标变成小手，提示可以点击 */
+  
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+@keyframes slideUpFade {
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .photo-card:hover {
-  transform: scale(1.03) translateY(-4px);
-  box-shadow: 0 14px 28px rgba(120, 70, 40, 0.2);
-  background: #fff7f0;
-  border-color: #dbbc9b;
-  z-index: 2;
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.15);
+  border-color: #b08a6b;
+  z-index: 10;
 }
 
 .photo-card img {
   width: 100%;
-  height: 160px; /* 固定图片高度 */
-  object-fit: cover; /* 裁剪铺满，去除黑边 */
+  height: 170px;
+  object-fit: cover;
   display: block;
   transition: filter 0.3s ease;
-  filter: sepia(0.12) brightness(0.98);
 }
 
 .photo-card:hover img {
-  filter: sepia(0) brightness(1.02);
+  filter: brightness(1.05);
 }
 
-/* 新增照片下方的文字样式 */
 .photo-caption {
-  padding: 0.8rem 0.6rem;
-  font-size: 0.85rem;
-  color: #8b6b4b;
+  padding: 1rem 0.8rem;
+  font-size: 0.9rem;
+  color: #4a3424;
+  font-weight: 500;
   font-style: italic;
   text-align: center;
-  background: #fffaf5;
-  border-top: 1px dashed #f0dfd0;
-  flex-grow: 1; /* 让文字部分填满卡片剩余空间 */
+  background: #ffffff;
+  border-top: 1px dashed #e0d5c8;
+  flex-grow: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -114,30 +161,32 @@ h2 {
 
 /* ---------- 缅甸文大作文区域 ---------- */
 .essay-section {
-  margin-bottom: 3.5rem;
-  background: rgba(255, 245, 235, 0.75);
-  padding: 2rem 2.2rem;
-  border-radius: 32px;
-  box-shadow: 0 10px 25px rgba(120, 80, 50, 0.1);
-  border: 1px solid #eeddcc;
+  margin-bottom: 3rem;
+  background: #ffffff; 
+  padding: 2.5rem 3rem;
+  border-radius: 24px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 1;
 }
 
 .essay-section h2 {
-  border-left: 6px solid #c8aa8b;
+  border-left: 6px solid #b08a6b;
   padding-left: 1rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.8rem;
+  color: #4a3424;
 }
 
 .essay-content {
   font-family: 'Pyidaungsu', 'Myanmar Text', 'Noto Sans Myanmar', 'Segoe UI', sans-serif;
-  font-size: 1.05rem;
-  line-height: 2;
-  color: #4a3725;
+  font-size: 1.1rem;
+  line-height: 2.1;
+  color: #1a120c; 
   text-align: justify;
 }
 
 .essay-content p {
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.5rem;
   text-indent: 2.5rem;
 }
 
@@ -154,15 +203,15 @@ h2 {
 }
 
 .music-btn {
-  width: 55px;
-  height: 55px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
-  background: #8b6b4b;
-  color: white;
-  border: 3px solid #fffaf5;
-  box-shadow: 0 4px 15px rgba(120, 80, 50, 0.3);
+  background: #4a3424;
+  color: #ffffff;
+  border: 3px solid #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
   cursor: pointer;
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -172,7 +221,7 @@ h2 {
 
 .music-btn:hover {
   transform: scale(1.1);
-  background: #7a5a3a;
+  background: #2c1e14;
 }
 
 .music-btn.playing {
@@ -180,54 +229,135 @@ h2 {
 }
 
 @keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(139, 107, 75, 0.5); }
-  70% { box-shadow: 0 0 0 15px rgba(139, 107, 75, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(139, 107, 75, 0); }
-}
-
-/* 响应式 */
-@media (max-width: 600px) {
-  body { padding: 1.2rem 0.8rem; }
-  h1 { font-size: 1.9rem; }
-  .subhead { font-size: 1rem; }
-  h2 { font-size: 1.5rem; }
-  
-  .photo-grid { 
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); 
-    gap: 0.9rem; 
-  }
-  
-  .photo-card img {
-    height: 120px;
-  }
-
-  .photo-caption {
-    font-size: 0.75rem;
-    padding: 0.6rem 0.4rem;
-  }
-  
-  .memory-section { padding: 1.2rem 1rem 1.6rem; }
-  .essay-section { padding: 1.4rem 1.2rem; }
-  .essay-content { font-size: 0.98rem; line-height: 1.85; }
-  .essay-content p { text-indent: 1.8rem; }
-
-  .music-player {
-    bottom: 1rem;
-    right: 1rem;
-  }
-  .music-btn {
-    width: 45px;
-    height: 45px;
-    font-size: 1.2rem;
-  }
+  0% { box-shadow: 0 0 0 0 rgba(74, 52, 36, 0.6); }
+  70% { box-shadow: 0 0 0 15px rgba(74, 52, 36, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(74, 52, 36, 0); }
 }
 
 footer {
   text-align: center;
   margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px dashed #dbbc9b;
-  color: #a4835e;
-  font-size: 0.95rem;
+  padding: 1.5rem;
+  color: #e0d5c8;
+  font-size: 1rem;
   letter-spacing: 1px;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* =========================================
+   新增：全屏相册灯箱 (Lightbox) 样式
+   ========================================= */
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(20, 15, 10, 0.9); /* 深色半透明底 */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.lightbox.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 关闭按钮 */
+.lb-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 2.5rem;
+  color: #fff;
+  cursor: pointer;
+  transition: color 0.2s;
+  line-height: 1;
+}
+
+.lb-close:hover { color: #b08a6b; }
+
+/* 左右切换按钮 */
+.lb-prev, .lb-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 3rem;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  padding: 10px;
+  user-select: none;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.lb-prev { left: 20px; }
+.lb-next { right: 20px; }
+
+.lb-prev:hover, .lb-next:hover {
+  color: #fff;
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* 图片容器与图片 */
+.lb-image-container {
+  position: relative;
+  max-width: 90vw;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lb-image {
+  max-width: 100%;
+  max-height: 75vh;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+/* 底部配文 */
+.lb-caption {
+  color: #fff;
+  font-size: 1.2rem;
+  font-style: italic;
+  margin-top: 1rem;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  text-align: center;
+}
+
+/* 响应式调整 */
+@media (max-width: 600px) {
+  body { padding: 1rem 0.8rem; }
+  h1 { font-size: 2rem; }
+  .subhead { font-size: 1rem; }
+  h2 { font-size: 1.5rem; }
+  
+  .photo-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; }
+  .photo-card img { height: 130px; }
+  .photo-caption { font-size: 0.8rem; padding: 0.8rem 0.5rem; }
+  
+  .memory-section { padding: 1.2rem 1rem 1.5rem; border-radius: 20px; }
+  .essay-section { padding: 1.5rem 1.2rem; border-radius: 20px; }
+  .essay-content { font-size: 1rem; line-height: 1.9; }
+  .essay-content p { text-indent: 2rem; }
+
+  .music-player { bottom: 1rem; right: 1rem; }
+  .music-btn { width: 50px; height: 50px; font-size: 1.3rem; }
+
+  .lb-prev, .lb-next { font-size: 2rem; }
+  .lb-prev { left: 10px; }
+  .lb-next { right: 10px; }
+  .lb-caption { font-size: 1rem; }
 }
